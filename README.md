@@ -64,6 +64,11 @@ These are not redistributable here, so put them in place yourself next to the bu
 The MW4 preset needs admin rights and Memory Integrity (Core isolation) off for SCEWIN.
 It asks for confirmation before writing any BIOS setting and keeps backups in `MW4/backups/`.
 
+## License
+
+OC deck's own code is under the [MIT License](LICENSE). The fonts in `res/` keep their own SIL Open Font License
+(files included), and the tools OC deck downloads keep their own licenses. The MIT license doesn't cover them.
+
 ## Credits
 
 OC deck only launches other people's tools. See [CREDITS.md](CREDITS.md) for every tool, library, font
