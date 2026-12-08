@@ -1,5 +1,10 @@
 # Credits
 
+**OC deck** was made by [HC4074](https://github.com/HC4074).
+
+Built with help from **Claude** by [Anthropic](https://www.anthropic.com) (Claude Code), which was used to rebuild
+the source, design the tab bar, dot grid and specs panel, and write the MW4 preset and MVolt+ integration.
+
 OC deck is a launcher. The real work is done by the tools below, made by other people.
 OC deck downloads them from their official sources (or a noted mirror) at runtime and does not bundle them.
 All names and trademarks belong to their owners. Please support the original authors.
