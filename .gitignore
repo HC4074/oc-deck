@@ -1,0 +1,11 @@
+bin/
+*.exe
+*.sys
+*.dll
+MW4/backups/
+MW4/tools/**
+!MW4/tools/**/
+!MW4/tools/**/README.md
+tools/**
+!tools/**/
+!tools/**/README.md
