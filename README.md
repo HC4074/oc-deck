@@ -5,6 +5,12 @@ many other people; see [CREDITS.md](CREDITS.md).
 
 **How to use it:** see [GUIDE.md](GUIDE.md) for every screen and button.
 
+<p align="center">
+  <img src="screenshots/cpu.png" width="32%" alt="CPU tools and y-cruncher workload">
+  <img src="screenshots/gpu.png" width="32%" alt="GPU tools and system info">
+  <img src="screenshots/advanced.png" width="32%" alt="Advanced page">
+</p>
+
 A small Windows overclocking/stress-test launcher (WPF, .NET Framework 4.x).
 It downloads and launches CPU/GPU tools (y-cruncher, TestMem5, OCCT, GPU-Z, MSI Afterburner, …),
 shows system info, specs and live temperatures, frees memory, and has an Advanced page
