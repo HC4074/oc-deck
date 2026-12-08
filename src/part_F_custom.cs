@@ -333,18 +333,23 @@ partial class Studio
                 }
             }
             catch { }
-            List<string> gpus = new List<string>(), gpusFull = new List<string>();
+            // Dedicated cards first; built-in graphics only shown when there is no dedicated card
+            List<string> dedicated = new List<string>(), integrated = new List<string>(), gpusFull = new List<string>();
             foreach (Dictionary<string, object> g in InfoQuery(@"root\CIMV2", "SELECT Name, PNPDeviceID FROM Win32_VideoController"))
             {
                 if (!Str(g, "PNPDeviceID").StartsWith("PCI\\", StringComparison.OrdinalIgnoreCase)) continue;
                 string n = Str(g, "Name");
                 long mem;
-                string size = vram.TryGetValue(n, out mem) && mem > 0 ? " · " + Math.Round(mem / 1073741824.0) + " GB" : "";
-                string shortName = System.Text.RegularExpressions.Regex.Replace(n, @"NVIDIA\s+|GeForce\s+|AMD\s+|Radeon\s+|Intel\(R\)\s+|\(TM\)", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
-                gpus.Add((shortName != "" ? shortName : n) + size);
-                gpusFull.Add(n + size);
+                bool hasMem = vram.TryGetValue(n, out mem) && mem > 0;
+                string size = !hasMem ? "" : mem >= 1073741824L ? " · " + Math.Round(mem / 1073741824.0, MidpointRounding.AwayFromZero) + " GB" : " · " + (mem / 1048576) + " MB";
+                bool builtIn = System.Text.RegularExpressions.Regex.IsMatch(n, @"^(AMD\s+)?Radeon(\(TM\))?\s+Graphics$|Intel.*\b(UHD|Iris|HD)\b.*Graphics|Intel.*Arc(\(TM\))?\s+Graphics$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                    || (hasMem && mem < 1610612736L);
+                string shortName = System.Text.RegularExpressions.Regex.Replace(n, @"\(TM\)|\(R\)", "");
+                shortName = System.Text.RegularExpressions.Regex.Replace(shortName, @"NVIDIA\s+|GeForce\s+|^AMD\s+|Radeon\s+(?=RX|Pro|VII)|^Intel\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
+                (builtIn ? integrated : dedicated).Add((shortName != "" ? shortName : n) + size);
+                gpusFull.Add(n + size + (builtIn ? " (built-in)" : ""));
             }
-            r["GPU"] = string.Join(" + ", gpus);
+            r["GPU"] = string.Join(" + ", dedicated.Count > 0 ? dedicated : integrated);
             r["GPU#tip"] = string.Join("\n", gpusFull);
 
             // Memory: total, type-speed, sticks, vendor
