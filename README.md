@@ -3,6 +3,8 @@
 By [HC4074](https://github.com/HC4074), built with help from Claude (Anthropic). Uses tools, libraries and fonts by
 many other people; see [CREDITS.md](CREDITS.md).
 
+**How to use it:** see [GUIDE.md](GUIDE.md) for every screen and button.
+
 A small Windows overclocking/stress-test launcher (WPF, .NET Framework 4.x).
 It downloads and launches CPU/GPU tools (y-cruncher, TestMem5, OCCT, GPU-Z, MSI Afterburner, …),
 shows system info, specs and live temperatures, frees memory, and has an Advanced page
